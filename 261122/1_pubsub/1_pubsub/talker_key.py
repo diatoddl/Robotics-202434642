@@ -6,7 +6,7 @@ from std_msgs.msg import String
 class Talker(Node):
     def __init__(self):
         super().__init__('talker')
-        self.publisher_ = self.create_publisher(String, '/key_input', 10)
+        self.publisher_ = self.create_publisher(String, '/demo_topic', 10)
 
     def publish_key(self, key):
         msg = String()
@@ -18,7 +18,7 @@ class Talker(Node):
 def main():
     rclpy.init()
     node = Talker()
-    print('w/a/s/d 입력 후 Enter (여러 개 가능: wwd), q 입력 시 종료')
+    print('w/a/s/d 입력 후 Enter')
 
     try:
         while rclpy.ok():

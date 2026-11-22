@@ -8,9 +8,8 @@ class Processor(Node):
         super().__init__('processor')
         self.x = 0
         self.y = 0
-        self.subscription_ = self.create_subscription(
-            String, '/key_input', self.callback, 10)
-        self.publisher_ = self.create_publisher(String, '/xy_position', 10)
+        self.subscription_ = self.create_subscription(String, '/demo_topic', self.callback, 10)
+        self.publisher_ = self.create_publisher(String, '/demo_topic', 10)
 
     def callback(self, msg):
         key = msg.data
