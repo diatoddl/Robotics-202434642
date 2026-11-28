@@ -1,0 +1,68 @@
+1128 수업 필기
+
+피지컬 인공지능 유형
+휴머노이드형, 자율주행차형, 드론형, 무인 운반차 및 자율이동 로봇형(AMR)
+
+**로봇 자율 주행 흐름**
+인지(Perception), 계획(Planning), 행동(Action)
+
+- 인지: 센서를 통한 데이터 수집, 데이터 전처리 및 특징 추출, 주변 환경 및 정보 인식, 로봇 스스로의 위치 및 주변 상태 추정
+- 계획: 환경 상황 분석, 최적 경로, 목표에 따른 계획 수립, 환경 변화에 따른 실시간 갱신
+- 행동: 계획에 따른 명령 생성, 속도 및 방향 제어, 실시간 위치 및 자세 보정 및 제어
+
+****센서****
+카메라
+IMU: 오차 누적(drift) 발생 가능 
+GNSS: 위성 신호로 절대 위치 및 속도 제공. drift 적음. 실내에서는 신호 차단
+Encoder: 바퀴 회전량으로 주행 거리 및 속도 추정
+LiDAR: 레이저 기반(360도) 거리 측정. 빛의 속도로 왕복 -> 빛이 못 가는 곳, 굴절 등에서는 X
+
+***LiDAR***
+3D LiDAR: 야외 주행, 정밀 인식 등 가능하지만 연산량 높음
+
+데이터 구조: min/max 각도 및 거리, 측정 개수, 측정 값(리스트)-거리, 강도(투명도)
+
+***turtlebot3***
+로봇 이상해지면 수업 가이드 0번 코드 실행
+tur
+실행: ros2 launch turtlebot3_gazebo turtlebot3_dqn_stage1.launch.py 
+조종: ros2 topic pub /cmd_vel geometry_msgs/msg/TwistStamped "{twist: {angular/linear: {z: float}}}"
+원격 조종: ros2 run turtlebot3_teleop teleop_keyboard 
+
+rviz2 설정
+global option: foot print
+robotmodel: topic
+laserscan: topic
+
+Euler: (roll, pitch, yaw) -> x축 회전, y축 회전, z축 회전
+Quaternion: (x, y, z, w)
+오일러 방식은 회전 축이 상쇄가 돼서 자유도 상실 가능성 있음 (ex. y축 회전 + x축 회전 하면 x랑 z가 상쇄)
+w는 회전량 x, y, z는 벡터. w(cos) + xi + yj + zk(허수). 모든 값의 제곱의 합은 항상 1
+
+*E -> Q 변환 코드*
+from tf_transformations import euler_from_quaternion
+
+q = msg.pose.pose.orientation #odometry()
+quat = [q.x, q.y, q.z, q.w]
+roll, pitch, yaw = euler_from_quaternion(quat)
+
+코너에 부딪혔을 때 -> 각도를 키워도 해결 X
+1. 뒤로 후진
+2. 벽 따라감 -> 기둥 만나면 탈출 못 함
+***과제: 벽 탈출
+
+
+****TF-TransForm****
+좌표계 변환 시스템. 로보틱스에서 항상 사용함 
+
+Parent Frame(frame_id): 기준 좌표계
+child Frame(child_frame_id): 부모 기준 위치/회전
+
+좌표계
+map(절대 좌표) -> odom(누적 이동량) -> base_footprint(현재 바닥의 중심점) -> base_link(투영하기 전 중심) -> 투영
+
+동적: 실시간 위치 추적, 지속적인 데이터 스트리밍
+정적: 정의 관계 고정, 최초 실행만 브로드캐스트 -> 네트워크 부하 낮음
+
+브로드캐스터: 각 링크 간 상대적 위치를 네트워크로 실시간 방송
+리스너: 브로드캐스트된 데이터 저장. 좌표 계산
