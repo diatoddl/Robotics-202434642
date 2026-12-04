@@ -18,10 +18,10 @@ class SimpleObstacleAvoider(Node):
 
     def scan_callback(self, scan: LaserScan):
         left_vals = [distance for distance in scan.ranges[:31] if math.isfinite(distance)]
-        left_avg = sum(left_vals)/len(left_vals)
+        left_avg = sum(left_vals)/len(left_vals) if left_vals else 0.0
 
         right_vals = [distance for distance in scan.ranges[-30:] if math.isfinite(distance)]
-        right_avg = sum(right_vals)/len(right_vals)
+        right_avg = sum(right_vals)/len(right_vals) if right_vals else 0.0
 
         front_vals = left_vals + right_vals
         front_min = min(front_vals) if front_vals else float('inf')

@@ -17,7 +17,7 @@ class TFListener(Node):
         point.header.frame_id = 'hello_base_link'
         # point.header.frame_id = 'hello_laser'
         # point.header.frame_id = 'hello_base_link'
-        point.header.stamp = rclpy.time.Time()
+        point.header.stamp = rclpy.time.Time().to_msg()
         point.point.x = 0.0
         point.point.y = 0.0
         point.point.z = 0.0

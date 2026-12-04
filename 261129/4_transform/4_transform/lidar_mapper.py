@@ -21,18 +21,30 @@ class LidarMapper(Node):
         self.points = []
 
     def scan_callback(self, msg: LaserScan):
-        point = PointStamped()
+        for i, r in enumerate(msg.ranges):
+            # 잘못된 거리값은 건너뛴다
+            if not math.isfinite(r) or r < msg.range_min or r > msg.range_max:
+                continue
 
-        angle = msg.angle_min
+            # 거리 + 각도 -> 라이다 기준 x, y 좌표
+            angle = msg.angle_min + i * msg.angle_increment
 
-        point.header.frame_id = 'hello_base_link'
-        # point.header.frame_id = 'hello_laser'
-        # point.header.frame_id = 'hello_base_link'
-        point.header.stamp = rclpy.time.Time()
-        
-        point.point.x = * math.cos(angle)
-        point.point.y = 0.0
-        point.point.z = 0.0
+            point = PointStamped()
+            point.header.frame_id = msg.header.frame_id
+            point.header.stamp = rclpy.time.Time().to_msg()
+
+            point.point.x = r * math.cos(angle)
+            point.point.y = r * math.sin(angle)
+            point.point.z = 0.0
+
+            # 라이다 기준 -> odom 기준 좌표로 변환
+            try:
+                transformed = self.tf_buffer.transform(point, 'odom')
+            except Exception as e:
+                self.get_logger().warn(f"TF not ready: {e}")
+                return
+
+            self.points.append(transformed.point)
 
         self.publish_markers()
 

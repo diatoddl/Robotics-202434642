@@ -17,6 +17,9 @@ class TFListener(Node):
 
         self.scan_sub = self.create_subscription(LaserScan, '/scan', self.scan_callback, 10)
 
+        self.target_frame = 'hello_base_link'
+        self.laser_frame = 'hello_laser'
+
 
     def scan_callback(self, msg: LaserScan):
         i = 0
@@ -39,6 +42,7 @@ class TFListener(Node):
 
         except Exception as e:
             self.get_logger().warn(f"TF not ready: {e}")
+            return
     
         self.get_logger().info(f"TF point: x={transformed.point.x:.2f}, y={transformed.point.y:.2f}, z={transformed.point.z:.2f}")
 
