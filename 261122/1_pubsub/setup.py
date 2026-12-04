@@ -29,6 +29,7 @@ setup(
                 'talker = 1_pubsub.talker:main',
                 'listener = 1_pubsub.listener:main',
                 'processor = 1_pubsub.processor:main',
+                'talker_key = 1_pubsub.talker_key:main',
         ],
     },
 )
