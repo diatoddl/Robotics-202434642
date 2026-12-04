@@ -12,15 +12,15 @@ class MoveRobotServer(Node):
         self.get_logger().info('Srv Server Ready.')
 
     def srv_callback(self, request, response):
-        response.success = request.TRUE
-        response.result_pose.x = request.current_pose.x + request.distance.x * math.cos(request.theta)
-        response.result_pose.y = request.current_pose.y + request.distance.y * math.sin(request.theta)
+        response.success = True
+        response.result_pose.x = request.current_pose.x + request.distance * math.cos(request.current_pose.theta)
+        response.result_pose.y = request.current_pose.y + request.distance * math.sin(request.current_pose.theta)
         response.result_pose.theta = request.current_pose.theta
         
         self.get_logger().info(f'Success: {response.success}')
         self.get_logger().info(f'Result X: [{response.result_pose.x}]')
         self.get_logger().info(f'Result y: [{response.result_pose.y}]')
-        self.get_logger().info(f'Result theta: [{request.result_pose.theta}]')
+        self.get_logger().info(f'Result theta: [{response.result_pose.theta}]')
         
         return response
 
