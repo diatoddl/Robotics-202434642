@@ -13,7 +13,7 @@
   <depend>sensor_msgs</depend>
   <depend>nav_msgs</depend>
 
-  <depend>interfaces_pkg_name</depend>
+  <depend>custom_interfaces</depend>
 
 
   <test_depend>ament_copyright</test_depend>
