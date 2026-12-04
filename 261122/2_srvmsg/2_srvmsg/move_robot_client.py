@@ -28,7 +28,7 @@ class MoveRobotClient(Node):
 
 def main():
     rclpy.init()
-    client = MoveRobot()
+    client = MoveRobotClient()
     response = client.send_request(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])
     client.get_logger().info(f'Success: {response.success}, Result X: {response.result_pose.x}, Result Y: {response.result_pose.y}, Result theta: {response.result_pose.theta},')
     client.destroy_node()
