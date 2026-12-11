@@ -16,6 +16,8 @@
 | [261122](./261122) | ROS2 Launch/Service | 키 입력 좌표 변환 노드, launch 파일, 커스텀 msg/srv, 서비스 서버/클라이언트 |
 | [261128](./261128) | LiDAR 장애물 회피 (ROS2) | LiDAR 기반 장애물 회피 노드, yaw 회전 제어, 구석 탈출(후진) |
 | [261129](./261129) | TF, LiDAR 점 지도 | 정적/동적 TF 브로드캐스트, TF 리스너 좌표 변환, LiDAR 점을 RViz에 표시 |
+| [261205](./261205) | SLAM, 커스텀 월드 | SLAM 지도 작성·저장, 커스텀 월드, EKF 센서 퓨전, 설정 파일을 내 패키지로 관리 |
+| [261206](./261206) | Nav2, Costmap, BT | Nav2 자율주행, costmap 설정, 경로 계획 알고리즘, Behavior Tree |
 
 ## 프로젝트 목록
 
@@ -29,3 +31,4 @@
 - Arduino IDE + ESP32 보드
 - ROS2 + colcon (Python, `rclpy`)
 - TurtleBot3 시뮬레이션 (Gazebo, RViz2)
+- SLAM Toolbox, Nav2, Groot2
