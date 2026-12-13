@@ -48,7 +48,7 @@ def generate_launch_description():
         cmd=[
             'gnome-terminal', '--', 'bash', '-c',
             'source ~/robot_navigation/colcon_ws/install/setup.bash; '
-            'ros2 run 3_lidar simple_escape_oa; '
+            'ros2 run 3_lidar simple_escape; '
             'exec bash'
         ],
         output='screen'
