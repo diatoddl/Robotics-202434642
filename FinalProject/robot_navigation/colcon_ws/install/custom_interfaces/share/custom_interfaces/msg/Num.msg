@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/src/custom_interfaces/msg/Num.msg

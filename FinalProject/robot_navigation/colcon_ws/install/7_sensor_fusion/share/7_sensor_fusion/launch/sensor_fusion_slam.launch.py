@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/build/7_sensor_fusion/launch/sensor_fusion_slam.launch.py

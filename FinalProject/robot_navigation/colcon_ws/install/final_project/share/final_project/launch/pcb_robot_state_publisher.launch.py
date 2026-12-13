@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/build/final_project/launch/pcb_robot_state_publisher.launch.py

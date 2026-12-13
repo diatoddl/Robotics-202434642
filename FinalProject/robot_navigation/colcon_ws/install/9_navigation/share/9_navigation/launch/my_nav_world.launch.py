@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/build/9_navigation/launch/my_nav_world.launch.py

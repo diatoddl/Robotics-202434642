@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/build/1_pubsub/launch/my_launch.launch.py

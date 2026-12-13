@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/build/10_costmap/launch/nav_bringup_costmap.launch.py

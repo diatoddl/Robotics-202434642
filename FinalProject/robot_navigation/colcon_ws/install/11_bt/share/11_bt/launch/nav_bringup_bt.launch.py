@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/build/11_bt/launch/nav_bringup_bt.launch.py

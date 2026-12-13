@@ -1,1 +1,0 @@
-/home/mienz/robot_navigation/colcon_ws/build/8_custom_config/launch/spawn_my_burger.launch.py
