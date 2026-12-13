@@ -4,7 +4,7 @@
   <name>11_bt</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="qnrehd2404@naver.com">edu43</maintainer>
+  <maintainer email="what7042@gmail.com">edu27</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
@@ -12,9 +12,6 @@
   <depend>geometry_msgs</depend>
   <depend>sensor_msgs</depend>
   <depend>nav_msgs</depend>
-
-  <exec_depend>nav2_bringup</exec_depend>
-  <exec_depend>nav2_common</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
