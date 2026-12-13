@@ -21,7 +21,6 @@
           </Sequence>
         </RecoveryNode>
       </PipelineSequence>
-
       <Sequence>
         <Fallback>
           <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
@@ -30,26 +29,19 @@
         <ReactiveFallback name="RecoveryFallback">
           <GoalUpdated/>
           <Fallback name="SelectRecovery">
-
-            <!-- 1) 경로 계획 실패 후 위치 추정 오류로 보고 다시 위치추정 -->
             <Sequence name="Relocalize_Recovery">
               <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
               <ClearEntireCostmap name="ClearGlobal-Reloc" service_name="global_costmap/clear_entirely_global_costmap"/>
               <ClearEntireCostmap name="ClearLocal-Reloc" service_name="local_costmap/clear_entirely_local_costmap"/>
-              <Spin name="Spin360-Relocalize" spin_dist="6.28" error_code_id="{spin_error_code}"/>
+              <Spin name="Spin360-Relocalize" spin_dist="6.28" time_allowance="20" error_code_id="{spin_error_code}"/>
             </Sequence>
-
-            <!-- 2) 경로 실패 후 장애물로 보고 후진 후 다시 계획 -->
             <Sequence name="Obstacle_Recovery">
               <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
               <ClearEntireCostmap name="ClearLocal-Obstacle" service_name="local_costmap/clear_entirely_local_costmap"/>
               <BackUp name="BackUp-Obstacle" backup_dist="0.30" backup_speed="0.15" error_code_id="{backup_code_id}"/>
               <Wait name="Wait-Obstacle" wait_duration="3.0"/>
             </Sequence>
-
-            <!-- 3) 그 외 -->
             <Wait name="Wait-Default" wait_duration="5.0"/>
-
           </Fallback>
         </ReactiveFallback>
       </Sequence>
