@@ -18,17 +18,21 @@
 | [261129](./261129) | TF, LiDAR 점 지도 | 정적/동적 TF 브로드캐스트, TF 리스너 좌표 변환, LiDAR 점을 RViz에 표시 |
 | [261205](./261205) | SLAM, 커스텀 월드 | SLAM 지도 작성·저장, 커스텀 월드, EKF 센서 퓨전, 설정 파일을 내 패키지로 관리 |
 | [261206](./261206) | Nav2, Costmap, BT | Nav2 자율주행, costmap 설정, 경로 계획 알고리즘, Behavior Tree |
+| [261212](./261212) | Behavior Tree, micro-ROS | Groot2로 BT 수정(`11_bt`), micro-ROS Agent 빌드, ESP32와 ROS2 연결 |
 
 ## 프로젝트 목록
 
 | 프로젝트 | 주제 | 주요 내용 |
 | --- | --- | --- |
 | [Project01](./Project01) | 장애물 회피 주행 | ESP32 보드 + LiDAR로 장애물을 피해 주행, 수도 코드, 시연 영상 |
+| [Project02](./Project02) | Behavior Tree 실패 복구 | Nav2 BT를 Groot2로 수정해 실패 원인(위치 오류 / 장애물)별로 복구 행동 선택 후 재계획 |
+| [FinalProject](./FinalProject) | Gazebo에서 실제 로봇까지 | 탈출 FSM 매핑, narrow_world Costmap·MPPI 튜닝, BT 복구, ESP32 micro-ROS 펌웨어로 실제 로봇 매핑 |
 
 ## 사용 환경
 
 - Tinkercad Circuits
 - Arduino IDE + ESP32 보드
-- ROS2 + colcon (Python, `rclpy`)
-- TurtleBot3 시뮬레이션 (Gazebo, RViz2)
-- SLAM Toolbox, Nav2, Groot2
+- Ubuntu 24.04, ROS2 Jazzy + colcon (Python, `rclpy`)
+- TurtleBot3 시뮬레이션 (Gazebo Harmonic, RViz2)
+- SLAM Toolbox, Nav2 (MPPI 컨트롤러), Groot2
+- ESP-IDF v5.5, micro-ROS (WiFi UDP)
