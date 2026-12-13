@@ -15,7 +15,10 @@ setup(
             glob('launch/*.launch.py')),
         ('share/' + package_name + '/config',
             glob('config/*.yaml')),
-            
+        ('share/' + package_name + '/behavior_trees/edit',
+            glob('behavior_trees/edit/*.xml')),
+        ('share/' + package_name + '/behavior_trees/original',
+            glob('behavior_trees/original/*.xml')),     
     ],
     install_requires=['setuptools'],
     zip_safe=True,
