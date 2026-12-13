@@ -8,14 +8,14 @@ class Talker(Node):
         super().__init__('talker')
         self.publisher_ = self.create_publisher(String, '/demo_topic', 10)
         self.start_time = time.time()
-        self.timer = self.create_timer(0.1, self.publish_direction)
+        self.timer = self.create_timer(1.0, self.publish_message)
 
-    def publish_direction(self):
-        direction = input("inputd direction (w,a,s,d): ").lower()
+    def publish_message(self):
+        elapsed = int(time.time() - self.start_time)
         msg = String()
-        msg.data = f"Hello ROS2: {direction}"
+        msg.data = f"Hello ROS2: {elapsed}"
         self.publisher_.publish(msg)
-        self.get_logger().info(f'Publishing: "{direction}"')
+        self.get_logger().info(f'Publishing: "{msg.data}"')
 
 def main():
     rclpy.init()

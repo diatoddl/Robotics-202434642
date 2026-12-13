@@ -7,7 +7,7 @@ from custom_interfaces.srv import AddTwoInts
 class AddTwoIntsClient(Node):
     def __init__(self):
         super().__init__('srv_client')
-        self.cli = self.create_client(AddTwoInts, '/add_two_ints') #서비스 타입, 이름
+        self.cli = self.create_client(AddTwoInts, '/add_two_ints')
         
         while not self.cli.wait_for_service(timeout_sec=1.0):
             self.get_logger().info('Waiting for service...')
@@ -18,8 +18,8 @@ class AddTwoIntsClient(Node):
         self.req.a.my_num = int(a)
         self.req.b.my_num = int(b)
         
-        self.future = self.cli.call_async(self.req) #클라이언트가 요청보냄
-        rclpy.spin_until_future_complete(self, self.future) #응답 받을때 까지 요청
+        self.future = self.cli.call_async(self.req)
+        rclpy.spin_until_future_complete(self, self.future)
         
         return self.future.result()
 

@@ -1,7 +1,6 @@
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import TransformStamped
-
 from tf2_ros import TransformBroadcaster
 import math
 
@@ -15,11 +14,11 @@ class DynamicFramePublisher(Node):
     def publish_tf(self):
         tf = TransformStamped()
         tf.header.stamp = self.get_clock().now().to_msg()
-        tf.header.frame_id = 'hello_odom'
+        tf.header.frame_id = 'hello_odom' #기준 프레임 odom=누적이동량
         tf.child_frame_id = 'hello_base_link'
 
         tf.transform.translation.x = math.cos(self.angle)
-        tf.transform.translation.y = math.sin(self.angle)
+        tf.transform.translation.y = math.sin(self.angle) #원형
         tf.transform.translation.z = 0.0
 
         tf.transform.rotation.x = 0.0

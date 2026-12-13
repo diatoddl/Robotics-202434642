@@ -1,39 +1,34 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import String, Int16MultiArray
-import numpy as np
-
-now_location = np.array([0,0])
+from std_msgs.msg import String
 
 
 class Processor(Node):
-
     def __init__(self):
         super().__init__('processor')
+        self.x = 0
+        self.y = 0
         self.subscription_ = self.create_subscription(String, '/demo_topic', self.callback, 10)
-        self.subscription_
-        self.publisher_ =  self.create_publisher(String, '/processed_topic', 10)
-        self.timer = self.create_timer(0.1, self.publish_message)
-
-    def calculate(self):
-        if self.subscription_ == 'w':
-            now_loaction += np.array([0,1])
-        elif self.subscription_ == 'a':
-            now_location += np.array([-2, 0])
-        elif self.subscription_ == 's':
-            now_location += np.array([0,-1])
-        elif self.subscription_ == 'd':
-            now_location += np.array([1,0])
+        self.publisher_ = self.create_publisher(String, '/demo_topic', 10)
 
     def callback(self, msg):
-        self.get_logger().info(f'talker : "{msg.data}"')
-        self.get_logger().info(f'now location : {now_location}')
+        key = msg.data
+        if key == 'w':
+            self.y += 1
+        elif key == 's':
+            self.y -= 1
+        elif key == 'd':
+            self.x += 1
+        elif key == 'a':
+            self.x -= 1
+        else:
+            return
 
-    def publish_message(self):
-        self.calculate()
-        msg = String()
-        msg.data = f"now location = {self.calculate}"
-        self.publisher_.publish(msg)
+        out = String()
+        out.data = f'x={self.x}, y={self.y}'
+        self.publisher_.publish(out)
+        self.get_logger().info(f'Key "{key}" -> {out.data}')
+
 
 def main():
     rclpy.init()

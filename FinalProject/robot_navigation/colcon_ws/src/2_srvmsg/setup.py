@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='edu43',
-    maintainer_email='qnrehd2404@naver.com',
+    maintainer='edu27',
+    maintainer_email='what7042@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
@@ -24,10 +24,10 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'add_ints_client = 2_srvmsg.add_ints_client:main',
-            'add_ints_server = 2_srvmsg.add_ints_server:main',
-            'move_robot_client = 2_srvmsg.move_robot_client:main',
-            'move_robot_server = 2_srvmsg.move_robot_server:main',
+                'add_ints_client = 2_srvmsg.add_ints_client:main',
+                'add_ints_server = 2_srvmsg.add_ints_server:main',
+                'move_robot_client = 2_srvmsg.move_robot_client:main',
+                'move_robot_server = 2_srvmsg.move_robot_server:main',
         ],
     },
 )

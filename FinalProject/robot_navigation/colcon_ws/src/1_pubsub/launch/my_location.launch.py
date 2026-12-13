@@ -5,11 +5,12 @@ from launch.event_handlers import OnProcessStart
 
 def generate_launch_description():
 
-    talker = ExecuteProcess(
+    publisher = ExecuteProcess(
         cmd=[
             'gnome-terminal', '--', 'bash', '-c',
             'source ~/robot_navigation/colcon_ws/install/setup.bash; '
-            'ros2 run 1_pubsub talker; '
+            #'ros2 run 1_pubsub talker; '
+            'ros2 run 1_pubsub talker_key; '
             'exec bash'
         ],
         output='screen'
@@ -25,7 +26,7 @@ def generate_launch_description():
         output='screen'
     )
 
-    listener = ExecuteProcess(
+    subscriber = ExecuteProcess(
         cmd=[
             'gnome-terminal', '--', 'bash', '-c',
             'source ~/robot_navigation/colcon_ws/install/setup.bash; '
@@ -35,12 +36,13 @@ def generate_launch_description():
         output='screen'
     )
 
+    
     return LaunchDescription([
-        talker,
+        publisher,
 
         RegisterEventHandler(
             OnProcessStart(
-                target_action=talker,
+                target_action=publisher,
                 on_start=[processor]
             )
         ),
@@ -48,7 +50,7 @@ def generate_launch_description():
         RegisterEventHandler(
             OnProcessStart(
                 target_action=processor,
-                on_start=[listener]
+                on_start=[subscriber]
             )
         ),
     ])

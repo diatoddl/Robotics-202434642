@@ -17,8 +17,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='edu43',
-    maintainer_email='qnrehd2404@naver.com',
+    maintainer='edu27',
+    maintainer_email='what7042@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={

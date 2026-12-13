@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='edu43',
-    maintainer_email='qnrehd2404@naver.com',
+    maintainer='edu27',
+    maintainer_email='what7042@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
@@ -24,10 +24,11 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'lidar_mappper = 4_transform.lidar_mapper:main',
-            'tf_dynamic = 4_transform.tf_dynamic:main',
-            'tf_listener = 4_transform.tf_listener:main',
-            'tf_static = 4_transform.tf_static:main',
+             'tf_dynamic = 4_transform.tf_dynamic:main',
+             'tf_listener = 4_transform.tf_listener:main',
+             'tf_static = 4_transform.tf_static:main',
+             'tf_laser = 4_transform.tf_laser:main',
+             'lidar_mapper = 4_transform.lidar_mapper:main',
         ],
     },
 )

@@ -5,11 +5,11 @@ from std_msgs.msg import String
 class Listener(Node):
     def __init__(self):
         super().__init__('listener')
-        self.subscription_ = self.create_subscription(String, '/process_topic', self.callback, 10)
+        self.subscription_ = self.create_subscription(String, '/demo_topic', self.callback, 10)
         self.subscription_
 
     def callback(self, msg):
-        self.get_logger().info(f'"{msg.data}"')
+        self.get_logger().info(f'Received: "{msg.data}"')
 
 def main():
     rclpy.init()

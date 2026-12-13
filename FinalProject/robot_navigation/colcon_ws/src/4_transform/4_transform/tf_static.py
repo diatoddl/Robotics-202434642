@@ -10,7 +10,7 @@ class StaticFramePublisher(Node):
         
         tf1 = TransformStamped()
         tf1.header.stamp = self.get_clock().now().to_msg()
-        tf1.header.frame_id = 'hello_base_link'
+        tf1.header.frame_id = 'hello_base_link' # 기준 프레임
         tf1.child_frame_id = 'hello_laser'
         
         tf1.transform.translation.x = 0.2
